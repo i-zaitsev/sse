@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<head>
+    {{template "head.html"}}
+</head>
+<body>
+    <h1>SSE Playground</h1>
+    <h2>Ping</h2>
+    <p>Counter: <span hx-ext="sse" sse-connect="/ping" sse-swap="ping"></span></p>
+    <h2>Logs</h2>
+    <div hx-ext="sse" sse-connect="/logs" sse-close="done">
+        <div sse-swap="log" hx-swap="beforeend" hx-target="#log-lines">
+        </div>
+    </div>
+    <ul id="log-lines"></ul>
+    <button hx-post="/tasks/new" hx-swap="beforeend" hx-target="#tasks-table">Start Task</button>
+    <table>
+        <thead>
+            <th>Task ID</th>
+            <th>Status</th>
+            <th>Logs</th> 
+        </thead>
+        <tbody id="tasks-table">
+            {{range .}}
+            {{template "task.html" .}} 
+            {{end}}
+        </tbody>
+    </table>
+</body>

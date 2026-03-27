@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<head>
+    {{template "head.html"}}
+</head>
+<body>
+<h1>Task View</h1>
+<table>
+    <tbody>
+        <tr><td>ID</td><td>{{.ID}}</td></tr>
+        <tr><td>Status</td><td id="status">{{.Status}}</td></tr>
+    </tbody>
+</table>
+<div hx-ext="sse" sse-connect="/tasks/{{.ID}}" sse-close="done">
+    <div sse-swap="log" hx-swap="beforeend" hx-target="#task-logs"></div>
+    <div sse-swap="done" hx-swap="innerHTML" hx-target="#status"></div>
+</div>
+<ul id="task-logs"></ul>
+</body>
